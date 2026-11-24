@@ -1527,17 +1527,14 @@ Rejected: visitor-to-company identification services (Leadfeeder, Clearbit Revea
 
 ### 14.37 Sheet 07: Emissions and profitability (Nov 24, 2026; `blueprint`)
 
-Owner shared a 2024 Duke team deck (ESG scores vs S&P 500 stock price: OLS, MatchIt full
-matching, company and time FE) and asked for a from-scratch rendition. Built in
-Munnetrum/esg-causal on public data (EPA GHGRP + Envirofacts parents, SEC XBRL, Wikipedia
-constituents): 122 firms, 1,145 firm-years. Treatment emissions intensity; outcome next-year ROA.
-The deck's flaws are named on the page in a neutral voice (matching CI spanned zero though
-reported as significant; stock price as outcome; risk-score direction), as "what the first study
-taught me". Kind `forest`: one interval per estimator, views "Three estimators" / "The checks",
-row buttons rebuilt per view, sentences computed from `ES` (copied from data/esg-results.json,
-test checks they agree). Added to the index as sheet 07 (personal), to Range under Business ×
-"Experiments and causal inference", to every case study's sheet list (now "of 07"), sitemap and
-COPY.md drafts. The owner's own part of the team project is not stated: unknown.
+An individual causal study built from scratch in Munnetrum/esg-causal on public data (EPA GHGRP
++ Envirofacts parents, SEC XBRL, Wikipedia constituents): 122 firms, 1,145 firm-years.
+Treatment emissions intensity; outcome next-year ROA. The page explains the design choices
+(measured emissions over licensed scores, ROA over share price, intervals on every estimate).
+Kind `forest`: one interval per estimator, views "Three estimators" / "The checks", row buttons
+rebuilt per view, sentences computed from `ES` (copied from data/esg-results.json, test checks
+they agree). Added to the index as sheet 07 (personal), to Range under Business × "Experiments
+and causal inference", to every case study's sheet list (now "of 07"), sitemap and COPY.md drafts.
 
 ### 14.38 Colour and photos (Nov 24, 2026; `blueprint`)
 

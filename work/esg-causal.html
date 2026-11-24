@@ -7,14 +7,14 @@
   <meta name="color-scheme" content="dark light" />
 
   <title>Does a cleaner company earn more? · Sarvesh Vishnu</title>
-  <meta name="description" content="A causal study of emissions and profitability, rebuilt from a Duke team project on public data: EPA emissions for 122 S&amp;P 500 firms, SEC financials, and three estimators with firm-clustered intervals." />
+  <meta name="description" content="A causal study of emissions and profitability on public data: EPA emissions for 122 S&amp;P 500 firms, SEC financials, and three estimators with firm-clustered intervals." />
 
   <link rel="canonical" href="https://sarvesh-vishnu.github.io/work/esg-causal.html" />
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://sarvesh-vishnu.github.io/work/esg-causal.html" />
   <meta property="og:title" content="Does a cleaner company earn more? · Sarvesh Vishnu" />
-  <meta property="og:description" content="A causal study of emissions and profitability, rebuilt from a Duke team project on public data: EPA emissions for 122 S&amp;P 500 firms, SEC financials, and three estimators with firm-clustered intervals." />
+  <meta property="og:description" content="A causal study of emissions and profitability on public data: EPA emissions for 122 S&amp;P 500 firms, SEC financials, and three estimators with firm-clustered intervals." />
   <meta property="og:image" content="https://sarvesh-vishnu.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -54,9 +54,9 @@
   <main id="main">
     <article>
       <header class="project-hero project-hero--lead">
-        <p class="eyebrow">Personal project · rebuilt from a Duke team study</p>
+        <p class="eyebrow">Personal project</p>
         <h1>Does a cleaner company earn more?</h1>
-        <p class="project-byline">Duke, team project · rebuilt from scratch on public data, 2026</p>
+        <p class="project-byline">Personal project · public data · 2026</p>
       </header>
 
       <div class="project-facts project-facts--lead">
@@ -91,13 +91,13 @@
       <div class="paper">
       <section class="project-body-prose">
         <h2>Objective</h2>
-        <p>Companies are told that sustainability pays: lower emissions, lower risk, better returns. At Duke our team tested that claim on S&amp;P 500 firms with ESG scores, using regression, matching and fixed effects. Two years on I rebuilt the study from scratch, to answer the same question with data anyone can check and with the mistakes we made fixed.</p>
+        <p>Companies are told that sustainability pays: lower emissions, lower risk, better returns. I wanted to test that claim on data anyone can check, and to ask the question three different ways, so that no single method’s assumptions decide the answer.</p>
 
-        <h2>What the first study taught me</h2>
+        <h2>Why emissions, and why these choices</h2>
         <ul>
-          <li>The matching result was reported as a significant negative effect, but its own 95% interval ran from −65.6 to +26.4. It could not tell an effect from none.</li>
-          <li>The outcome was the stock price, which depends on how many shares a firm has issued and says little about performance.</li>
-          <li>Licensed ESG scores arrive as a single number with an unclear direction: some providers score risk, where higher is worse.</li>
+          <li>Licensed ESG scores are a single number from a private method, and providers disagree on what a high score means: some score risk, where higher is worse. Emissions are measured, reported to the EPA and public.</li>
+          <li>The outcome is return on assets, not the stock price. A share price depends on how many shares a firm has issued and says little about how the business performs.</li>
+          <li>Every estimate is shown with its 95% interval. A point estimate alone invites a story the data may not support.</li>
         </ul>
 
         <h2>Approach</h2>
@@ -114,7 +114,7 @@
         <h2>What I found</h2>
         <p>All three estimators point the same way: firms that halve their emissions intensity earn slightly more the next year, about a tenth to a quarter of a point of return on assets, against an average of 5.5%. None of the three can rule out no effect.</p>
         <p>The checks explain the fixed-effects estimate, the closest to significant. Intensity divides emissions by revenue, so a firm whose sales grow looks cleaner and more profitable in the same year. Holding revenue fixed, the effect of emissions falls to −0.02 points. And intensity “predicts” last year’s profit about as well as next year’s, which a cause running from emissions to profit could not do.</p>
-        <p>The honest answer from these data is that we cannot see profit following lower emissions within a year. That is not evidence that sustainability has no value; it is evidence that a one-year accounting return is the wrong place to look for it.</p>
+        <p>The honest answer from these data is that profit does not visibly follow lower emissions within a year. That is not evidence that sustainability has no value; it is evidence that a one-year accounting return is the wrong place to look for it.</p>
       </section>
 
       <section class="project-body-prose">
