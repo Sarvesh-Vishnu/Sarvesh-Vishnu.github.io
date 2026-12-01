@@ -1547,3 +1547,43 @@ Owner chose cyanotype photos and a colour per subject.
   the owner with a dog, Lane the service-dog puppy, the owner on campus at night. Cropped from the
   old Wix collage at low resolution; to be replaced by originals. Only photos of the owner alone
   or with animals: the collage's group photos show people who have not agreed to appear.
+
+### 14.39 Photographs: the owner's own, as cyanotypes (Dec 1, 2026; branch `photographs`, not merged)
+
+After six drafts that changed the layout, the owner settled it: "we keep our site the same as it
+is. I only want to add more personality to the site. Perhaps some photographs that I have taken
+in the end just to add more personal flavor. To create my own personal brand." Asked how, the
+owner chose: cyanotype with colour on hover; a mixed grid; build it first and add the pictures
+later. Nothing else on the page is changed.
+
+- **Where.** A section `Photographs` after the short version and before contact. It is not in
+  the menu. With no pictures the section is not on the page at all.
+- **The print.** Each picture is shown as a cyanotype, Prussian blue to white, the process real
+  blueprints were made with (the treatment the owner chose in §14.38). It is done in CSS on the
+  colour file: the image in grey, and `#0D3566` laid over it with `mix-blend-mode: screen`.
+  Pointing at a picture shows it as shot; pressing it (a real button, so it works by touch and
+  keyboard) holds it in colour, and pressing again returns it to the print. 420ms; none with
+  reduced motion.
+- **The grid.** Rows of about one height (300px; 340 from 1440px; 190 on a phone) in which each
+  picture is as wide as that height makes it, so a landscape, a portrait and a square each keep
+  their shape. A caption under each in mono: place and year, in the owner's words.
+- **The pipeline.** `python3 scripts/photos.py` reads originals from `photos/` (JPEG, PNG, HEIC),
+  turns them upright, writes 800px and 1600px copies to `assets/photos/` with every piece of
+  camera data removed (no location), and writes the section between the `<!-- photos -->` markers
+  in `index.html`. `photos/captions.json` holds a caption and a description for each picture; the
+  script adds empty entries and reports the ones still blank. Originals are not committed
+  (`.gitignore`); only the web copies are.
+- **Rules carried over from §14.38.** Only the owner's own photographs. No one who has not agreed
+  to appear. Five to eight pictures; the script says so above eight.
+
+Draft wording that is mine: the title "Things I stopped for." and the note under it.
+
+Checked with seven procedural test pictures (marked TEST, never committed): the grid at 320, 375,
+768, 1024 and 1440 with no sideways scroll; both sheets; hover and press; the label a screen
+reader hears changes with the state; written copies carry no EXIF; 40 tests pass. Not checked:
+real photographs (a cyanotype suits some pictures better than others, so the owner should look at
+each one), HEIC input, Lighthouse with real image weight, a screen-reader pass.
+
+Considered and rejected: baking the blue into the files (the colour version could not be shown);
+a lightbox (a second interface for seven pictures); a carousel (hides pictures); a link in the
+menu (the owner asked for a flavour at the end, not a new destination).

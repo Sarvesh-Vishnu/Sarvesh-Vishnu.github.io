@@ -1586,6 +1586,38 @@ a.rg-item:hover, a.rg-item:focus-visible { color: var(--accent); text-decoration
 }
 
 
+/* -------------------------------------------------------------
+   Photographs (design.md §14.39)
+   The owner's own photographs, last thing before contact. Each is
+   printed as a cyanotype, Prussian blue to white, the process real
+   blueprints were made with, so they belong to the sheet. Pointing at
+   one, or pressing it, shows it as it was shot. The grid gives every
+   picture its own shape: rows of about one height, each picture as
+   wide as that height makes it. Written into the page by
+   scripts/photos.py; with no pictures there is no section.
+   ------------------------------------------------------------- */
+.photos { --cyan-ink: #0D3566; --row: 300px; }
+.photo-grid { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-4); }
+.photo-grid::after { content: ""; flex: 100 1 0; }      /* a short last row keeps its height and does not stretch */
+.photo { flex: var(--ar) 1 calc(var(--ar) * var(--row)); min-width: 0; margin: 0; }
+.photo-frame { position: relative; display: block; width: 100%; aspect-ratio: var(--ar); padding: 0; overflow: hidden; background: var(--cyan-ink); cursor: pointer; }
+.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter 420ms var(--ease-out); }
+/* the print: the blue laid over the grey picture, so black comes out Prussian and white stays white */
+.photo-frame::after { content: ""; position: absolute; inset: 0; background: var(--cyan-ink); mix-blend-mode: screen; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.photo-frame[aria-pressed="true"] img { filter: none; }
+.photo-frame[aria-pressed="true"]::after { opacity: 0; }
+@media (hover: hover) {
+  .photo-frame:hover img { filter: none; }
+  .photo-frame:hover::after { opacity: 0; }
+}
+.photo-frame:focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
+.photo figcaption { margin-top: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); }
+@media (min-width: 1440px) { .photos { --row: 340px; } }
+@media (max-width: 640px) { .photos { --row: 190px; } .photo-grid { gap: var(--space-6) var(--space-3); } }
+@media (prefers-reduced-motion: reduce) { .photo-frame img, .photo-frame::after { transition: none; } }
+@media print { .photos { display: none !important; } }
+
+
 /* A number or phrase awaiting the owner's confirmation. Visible on purpose;
    tests/copy.test.cjs fails while any remain, so none can ship. design.md §14.28 */
 mark.tbc {

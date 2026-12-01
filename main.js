@@ -189,6 +189,16 @@
     t.addEventListener('focusout', () => { clear(); say(null, null, false); });
   });
 
+  /* Photographs (§14.39): pressing a picture holds it in its own colours, pressing again
+     returns it to the cyanotype. Hover does the same for a pointer, in CSS. */
+  document.querySelectorAll('.photo-frame').forEach((b) => {
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/Show in (colour|cyanotype)\.$/, on ? 'Show in cyanotype.' : 'Show in colour.'));
+    });
+  });
+
   /* Motion handoff. When GSAP is present and motion is welcome, motion.js owns the
      reveals and marks the page `motion-gsap`. If it throws, or hasn't signalled
      `motion-ready` within 3s, hand everything back to the static path so nothing

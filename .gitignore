@@ -5,3 +5,8 @@ node_modules/
 .vscode/
 .idea/
 COPY.md
+
+# original photographs stay on this machine; only the web copies in assets/photos/ are published
+photos/*
+!photos/README.md
+!photos/captions.json
