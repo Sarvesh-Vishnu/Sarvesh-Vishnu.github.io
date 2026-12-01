@@ -94,6 +94,15 @@
             <a href="assets/resume.pdf">Résumé (PDF)</a>
           </p>
         </div>
+        <div class="hero-globe" data-globe>
+          <div class="globe-disc">
+            <div class="globe-stage" role="slider" tabindex="0" aria-label="Turn the globe of Numit’s events" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="46"></div>
+          </div>
+          <p class="globe-note">
+            <svg class="scribble" viewBox="0 0 64 44" width="64" height="44" aria-hidden="true" focusable="false"><path d="M4,38 C10,16 30,6 56,12"/><path d="M45,4 L57,12 L46,22"/></svg>
+            <span><b>Drag to turn.</b> Every dot is one sourced event from <a href="work/numit.html">Numit</a>, sheet 06. <span class="globe-read"></span></span>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -364,6 +373,7 @@
       .reveal { opacity: 1 !important; transform: none !important; }
       .site-header { border-bottom: 1px solid var(--line); }
       .theme-toggle { display: none; }
+      .hero-globe { display: none; }
     </style>
   </noscript>
 
@@ -375,6 +385,7 @@
   <script src="main.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="lab.js" defer></script>
+  <script src="hero.js" defer></script>
   <script src="count.js" defer></script>
 </body>
 </html>

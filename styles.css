@@ -1587,6 +1587,45 @@ a.rg-item:hover, a.rg-item:focus-visible { color: var(--accent); text-decoration
 
 
 /* -------------------------------------------------------------
+   The globe in the header (design.md §14.40)
+   One vivid round object beside the name, to be held: the Numit
+   globe (sheet 06, real sourced events) in white line and ink marks
+   on a disc of the redline colour. It turns when dragged or with the
+   arrow keys (hero.js) and does not move until touched. Shown only
+   once the script has drawn it; without scripts the header is as it
+   was. Nothing else in the header is restyled; from a laptop up the
+   name is sized to sit beside the disc.
+   ------------------------------------------------------------- */
+.hero-globe { display: none; --disc: #FF6A45; --globe-line: #FFFFFF; --globe-ink: #0A2240; }
+.globe-on .hero-globe { display: grid; gap: var(--space-4); justify-items: center; }
+.globe-disc { position: relative; width: min(100%, 420px, 50vh); aspect-ratio: 1; }   /* by height too, so the work still starts on the first screen of a laptop */
+.globe-disc::before { content: ""; position: absolute; left: 50%; top: calc(50% + 7px); width: calc(100% - 16px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--disc); }
+/* on the disc the drawing is white line and ink marks, whichever sheet is showing */
+.globe-stage { position: absolute; inset: 0; --mark: var(--globe-line); --accent: var(--globe-ink); --surface: var(--disc); cursor: grab; touch-action: pan-y; border-radius: 50%; outline: none; }
+.globe-stage.is-held { cursor: grabbing; }
+.globe-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.globe-stage svg { display: block; width: 100%; height: 100%; }
+.globe-stage svg * { vector-effect: non-scaling-stroke; }
+.globe-stage .gl-sphere { opacity: 1; stroke-width: 1.5; }
+.globe-stage .gl-land { opacity: 0.85; }
+.globe-stage .gl-grat { opacity: 0.22; }
+.globe-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; max-width: 26rem; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-soft); }
+.globe-note b { font-weight: 500; color: var(--ink); }
+.globe-note a { color: var(--mark); border-bottom: 1px solid currentColor; }
+.globe-note a:hover { color: var(--accent); }
+.globe-read { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+.scribble { flex: none; margin-top: -18px; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1024px) {
+  .globe-on .hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8) var(--space-16); align-items: center; }
+  .globe-on .hero-say { grid-column: 1; grid-row: 1; align-self: end; }
+  .globe-on .hero-id { grid-column: 1; grid-row: 2; align-self: start; }
+  .globe-on .hero-globe { grid-column: 2; grid-row: 1 / span 2; }
+  .globe-on .hero-name { font-size: clamp(var(--text-4xl), 6.6vw, 104px); }
+}
+@media (max-width: 1023px) { .globe-disc { width: min(100%, 340px); } .globe-on .hero-globe { margin-top: var(--space-6); justify-items: start; } }
+@media print { .hero-globe { display: none !important; } }
+
+/* -------------------------------------------------------------
    Photographs (design.md §14.39)
    The owner's own photographs, last thing before contact. Each is
    printed as a cyanotype, Prussian blue to white, the process real

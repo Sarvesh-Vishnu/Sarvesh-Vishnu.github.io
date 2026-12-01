@@ -1587,3 +1587,34 @@ each one), HEIC input, Lighthouse with real image weight, a screen-reader pass.
 Considered and rejected: baking the blue into the files (the colour version could not be shown);
 a lightbox (a second interface for seven pictures); a carousel (hides pictures); a link in the
 menu (the owner asked for a flavour at the end, not a new destination).
+
+### 14.40 The globe in the header (Dec 1, 2026; branch `photographs`, not merged)
+
+Asked which single element of the seven rejected drafts was worth keeping, I named the Numit
+globe beside the name; the owner said "Yes, add the globe". Only that is taken from `option-blend`:
+not its pill menu, reading line, heavier type or pill buttons.
+
+- At 1024px and up the header is two columns: the name, paragraph, role and links as they were
+  on the left; on the right a disc of the redline colour (`#FF6A45`, at most 420px and never more
+  than half the window's height) carrying the Numit globe in white line with ink and white marks.
+  Below 1024px the disc follows the links. The name keeps its weight and is sized to sit beside
+  the disc (up to 104px).
+- It turns when dragged, or with the arrow keys when focused (it is a slider to assistive
+  technology, with the longitude and the count as its value), coasts briefly on release, and does
+  not move until touched. No coasting with reduced motion.
+- Under it, one hand-drawn arrow in the redline and "Drag to turn. Every dot is one sourced event
+  from Numit, sheet 06.", then a count of the events in view, computed from the drawing.
+- `hero.js` is new. The globe is drawn by `lab.js` from the same data as sheet 06, so the figure
+  in the header is the project and not an ornament. Without scripts the header is unchanged.
+- This reverses §14.17's "no interactive figure in the introduction" at the owner's word, for
+  this one figure. If it comes to feel like a toy, removing the block and the script restores the
+  header exactly.
+- With §14.39 the page now opens on the world as the work maps it and closes on the world as the
+  owner photographed it.
+
+Draft wording that is mine: "Drag to turn. Every dot is one sourced event from Numit, sheet 06."
+and the count sentence ("… events of breaking and … of repair in view").
+
+Checked: drag and keyboard; both sheets; no sideways scroll at 320, 375, 768, 1024, 1280 and
+1440; no console errors; 40 tests pass. `Selected work` still begins on the first screen at
+1440x900 and at 1280x720. Not run: Lighthouse, a screen-reader pass, the print page count.
