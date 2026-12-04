@@ -44,7 +44,7 @@ SECTION = '''
       <header class="section-head reveal">
         <p class="eyebrow">Photographs</p>
         <h2 id="photos-title" class="section-title">Things I stopped for.</h2>
-        <p class="section-note">My own photographs and one pixel drawing, printed here as cyanotypes, the process blueprints were made with. Point at one, or tap it, to see it as it was shot.</p>
+        <p class="section-note">My own photographs, printed here as cyanotypes, the process blueprints were made with. Point at one, or tap it, to see it as it was shot.</p>
       </header>
       <div class="photo-grid">{figures}
       </div>

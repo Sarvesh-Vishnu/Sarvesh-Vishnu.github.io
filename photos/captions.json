@@ -22,13 +22,5 @@
   "06-dog-walking.jpg": {
     "caption": "Forrest from Chennai",
     "alt": "A tan street dog walks down an empty road towards the camera"
-  },
-  "07-black-dog.jpg": {
-    "caption": "Billie from Trumbull",
-    "alt": "A black dog with a grey muzzle looks to one side, mouth open, tongue out"
-  },
-  "08-pixel-planets.png": {
-    "caption": "Pixel art, drawn in Aseprite",
-    "alt": "Pixel drawing of a large blue planet with three small moons against dark space"
   }
 }
