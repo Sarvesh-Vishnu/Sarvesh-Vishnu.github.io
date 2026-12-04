@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sarvesh Vishnu">
   <rect width="64" height="64" rx="6" fill="#0A2240"/>
-  <rect x="6" y="6" width="52" height="52" rx="3" fill="none" stroke="#F3F6FA" stroke-width="2"/>
-  <path d="M22 24c0-3.3 2.7-6 6-6h8c3.3 0 6 2.7 6 6v0c0 3.3-2.7 6-6 6h-8c-3.3 0-6 2.7-6 6v0c0 3.3 2.7 6 6 6h8c3.3 0 6-2.7 6-6"
-        fill="none" stroke="#F3F6FA" stroke-width="4" stroke-linecap="square"/>
-  <circle cx="48" cy="48" r="2.5" fill="#FF7A59"/>
+  <g transform="translate(0 -3)"><path d="M36.5 27.5C34 23.8 30 22 25.5 22 19.5 22 15 24.8 15 29c0 4.2 4 5.4 10 6.2 6.5.8 11 2.1 11 6.4 0 4-4.5 6.4-10.5 6.4-5.5 0-9.7-2-12-6"
+        fill="none" stroke="#F3F6FA" stroke-width="5.5"/>
+  <circle cx="47.5" cy="45" r="5" fill="#FF7A59"/></g>
 </svg>
