@@ -34,7 +34,7 @@ const pages = (pdf) => Math.max(0, ...[...Buffer.from(pdf).toString('latin1').ma
     // the card says what the home page says: the name, and the paragraph under it with its redline
     const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     const proof = /<p class="hero-proof">([\s\S]*?)<\/p>/.exec(index)[1];
-    const name = /class="hero-name">([^<]*)</.exec(index)[1];
+    const name = 'Sarvesh Vishnu';                       // the page opens with a greeting; the card keeps the name
     const card = await browser.newPage();
     await card.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
     await card.setContent(`<!DOCTYPE html><html><head><meta charset="utf-8">

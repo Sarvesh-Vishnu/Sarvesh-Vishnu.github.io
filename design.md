@@ -1547,3 +1547,13 @@ Owner chose cyanotype photos and a colour per subject.
   the owner with a dog, Lane the service-dog puppy, the owner on campus at night. Cropped from the
   old Wix collage at low resolution; to be replaced by originals. Only photos of the owner alone
   or with animals: the collage's group photos show people who have not agreed to appear.
+
+### 14.41 A greeting, the path without its headline, and the short version as a sheet (Dec 4, 2026; `blueprint`)
+
+The owner asked for a warmer opening and gave new wording; numbers 14.39 and 14.40 are taken on the `photographs` branch.
+
+- **Hero.** The big line is now "Hi, I’m Sarvesh." (the owner asked for "Hi" and for a recommendation). The full name stays in the page title, the footer and the share card, which `scripts/resume_pdf.cjs` now sets itself. The paragraph is the owner's draft, tightened: methods first, then where the work has been used. The redline stays under "one sourced event at a time". §14.26 holds: no values line.
+- **Path.** "Two threads, one practice." is removed at the owner's word; the small label "The path here" is the section's heading and the timeline follows directly. The two rails and the Technical / Business labels stay.
+- **The short version.** Was eight full-width rows of label and value, mostly empty to the right. Now one 12-column sheet: the role as the lead beside Writing; Languages, Modeling, Methods and Data & BI as four columns, one item to a line; each school with its grade as a figure. A hairline above each cell, no boxes. At 900px and below the tools go two by two and the rest stacks. Same facts as before, nothing added.
+- **Contact.** The owner's new note, tightened. "Talk about a role" is gone.
+- Considered and not done: the full name as the greeting ("Hi, I’m Sarvesh Vishnu." runs to two lines on a phone); tool logos or skill bars in the short version (decoration, and bars would claim a measurement that does not exist).

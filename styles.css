@@ -823,33 +823,43 @@ body {
 /* -------------------------------------------------------------
    Stack — mono key/value grid
    ------------------------------------------------------------- */
-.stack-grid { display: flex; flex-direction: column; }
-.stack-row {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: var(--space-8);
-  padding: var(--space-6) 0;
-  border-top: 1px solid var(--line);
-  align-items: baseline;
-}
-.stack-row:last-child { border-bottom: 1px solid var(--line); }
-.stack-row dt {
+/* The short version as one sheet (§14.41): the role as the lead, the tools as four columns,
+   each school with its grade as a figure. Hairlines above each cell, no boxes. */
+.glance-sheet { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: var(--space-12); }
+.g-cell { min-width: 0; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.g-cell dt {
+  margin-bottom: var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
-.stack-row dd {
-  font-size: var(--text-base);
-  color: var(--ink);
-  line-height: 1.6;
+.g-cell dd { font-size: var(--text-lg); line-height: 1.5; color: var(--ink); }
+.g-now { grid-column: 1 / span 7; }
+.g-now dd { max-width: calc(26 * var(--ch)); font-size: clamp(var(--text-xl), 3vw, var(--text-3xl)); font-weight: 300; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.g-writing { grid-column: 8 / -1; }
+.g-writing dd { font-size: var(--text-base); line-height: 1.6; color: var(--ink-soft); }
+.g-kit { grid-column: span 3; }
+.g-school { grid-column: span 6; display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-8); align-content: start; }
+.g-school dt { grid-column: 1 / -1; }
+.g-school dd { grid-column: 1; }
+.g-school .g-more { font-size: var(--text-base); color: var(--ink-soft); }
+.g-school .g-fig { grid-column: 2; grid-row: 2 / span 2; align-self: start; text-align: right; font-size: var(--text-5xl); font-weight: 300; line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.g-fig small { display: block; margin-top: var(--space-2); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+@media (max-width: 900px) {
+  .glance-sheet { row-gap: var(--space-8); }
+  .g-now, .g-writing { grid-column: 1 / -1; }
+  .g-kit { grid-column: span 6; }
+  .g-school { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
-  .stack-row { grid-template-columns: 1fr; gap: var(--space-2); }
+  .g-cell dd { font-size: var(--text-md); }
+  .g-writing dd, .g-school .g-more { font-size: var(--text-base); }
+  .g-school .g-fig { font-size: var(--text-4xl); }
 }
 
-.stack-row dd a {
+.g-cell dd a {
   display: inline-block;
   padding-top: 6px;
   margin-top: -6px;
@@ -857,7 +867,7 @@ body {
   border-bottom: 1px solid currentColor;
   transition: border-bottom-width var(--duration-fast) ease;
 }
-.stack-row dd a:hover { border-bottom-width: 2px; }
+.g-cell dd a:hover { border-bottom-width: 2px; }
 
 /* -------------------------------------------------------------
    Contact
@@ -1559,12 +1569,12 @@ a.rg-item:hover, a.rg-item:focus-visible { color: var(--accent); text-decoration
   .hero-role { font-size: 10pt; }
   .hero-links { margin-top: 4pt; gap: 2pt 14pt; }
   .hero-links a { border: 0; padding: 0; font-size: 8.5pt; }
-  .sheet-kind, .th-when, .stack-row dt { font-size: 11px; }
-  .stack-row dd a { display: inline; padding: 0; margin: 0; }
+  .sheet-kind, .th-when, .g-cell dt { font-size: 11px; margin-bottom: 1pt; }
+  .g-cell dd a { display: inline; padding: 0; margin: 0; }
   .hero-links a::after { content: " " attr(data-print); font-weight: 400; color: var(--ink-soft); }
   .section { padding: 7pt 0 4pt; border-top: 0.5pt solid var(--line); }
   .section-head { display: block; margin-bottom: 5pt; }
-  .th, .stack-row { break-inside: avoid; }
+  .th, .g-cell { break-inside: avoid; }
   .th-merge { min-height: 26pt; }
   .section-title { font-size: 13pt; margin-top: 2pt; max-width: none; }
   .sheets-head { margin-bottom: 4pt; }
@@ -1574,13 +1584,18 @@ a.rg-item:hover, a.rg-item:focus-visible { color: var(--accent); text-decoration
   .sheet-link { padding: 4pt 0; gap: 1pt 10pt; }      /* six sheets, each with its result (§14.30) */
   .sheet-name { font-size: 12pt; }
   .sheet-result b { font-size: 14pt; }
-  .sheet-desc, .th-body, .path-bio, .stack-row dd { font-size: 9.5pt; line-height: 1.4; }
+  .sheet-desc, .th-body, .path-bio, .g-cell dd, .g-now dd, .g-writing dd, .g-school .g-more { font-size: 9.5pt; line-height: 1.4; font-weight: 400; letter-spacing: 0; max-width: none; }
   .path-grid { display: block; }
   .threads { max-width: none; }
   .th-when, .th-body { padding-bottom: 4pt; }
   .path-bio { position: static; margin-top: 6pt; }
   .path-bio p + p { margin-top: 4pt; }
-  .stack-row { padding: 3pt 0; grid-template-columns: 90pt 1fr; gap: 8pt; }
+  .glance-sheet { row-gap: 6pt; column-gap: 12pt; }
+  .g-cell { padding-top: 3pt; }
+  .g-kit dd { display: inline; }
+  .g-kit dd + dd::before { content: " · "; }
+  .g-school .g-fig { font-size: 14pt; }
+  .g-fig small { font-size: 7pt; margin-top: 0; }
   .contact { display: none; }
   .site-footer { border: 0; padding: 6pt 0 0; }
 }
