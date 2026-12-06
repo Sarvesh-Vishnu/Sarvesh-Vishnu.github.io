@@ -1633,3 +1633,9 @@ The owner asked for a warmer opening and gave new wording; numbers 14.39 and 14.
 - **Dec 4, the tab icon.** The framed S with a small dot is replaced by the header's own mark cut to one letter: a lower-case s and its full stop in the redline colour, drawn as fixed shapes so it does not depend on a font. Chosen by the owner from four (underlined S, "sv" initials, the red disc alone).
 - **Dec 4, the globe is off the opening for now.** At the owner's word its markup and the `hero.js` script tag are removed from `index.html`; `hero.js` and the globe's styles stay in the repo, so putting it back is those two pieces of markup (see §14.40). The opening returns to its one-column layout.
 - **Dec 4, six pictures.** At the owner's word the pixel drawing and Billie's picture are off the page; the section note goes back to "My own photographs". Six remain: two squirrels and the sparrows from Trumbull, three dogs from Chennai.
+
+### 14.42 Sheets in order of method (Dec 5, 2026; `photographs`)
+
+The owner asked for the projects "in their level of statistical technicality, machine learning, and personal at trailing". Client work first, from the most statistical to the most ML and AI, then personal projects in the same order:
+01 Commercial operations and analytics (forecasting, a controlled experiment) · 02 Predicting water-main failure (a risk model) · 03 Natural language processing · 04 Research companion (an LLM agent) · 05 Emissions and profitability (causal estimators) · 06 Obscure (a recommender) · 07 Numit (sourcing and a globe).
+Renumbered with them: the Range grid's numbers and every case study's sheet index, previous and next. The header marker counts from the page, so it needed nothing. The site résumé lists its projects in the same logic (emissions study, Obscure, Numit, Blue Cross, On Paper), and its line for the emissions study now says what sheet 05 says (Python, three estimators, 122 firms) in place of the older R version.
