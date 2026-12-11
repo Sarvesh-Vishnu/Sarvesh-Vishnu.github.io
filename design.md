@@ -1521,7 +1521,7 @@ GoatCounter, because Cloudflare names the network a visit came from.
   `?nocount`. No cookie, no third party, under 1KB.
 - The Worker stores no IP, no full user agent, no full referrer; a daily-salted hash groups a
   visit's pages within one day. Bots and other origins are dropped. Request logs are off.
-- The résumé's site link is `?via=resume`. Footer line: "Visits are counted without cookies or
+- The résumé's site link is `?via=resume`. Footer line (now "Visits and clicks…", §14.43): "Visits are counted without cookies or
   stored IP addresses." Nothing about the counter is visible otherwise (job search stays private).
 Rejected: visitor-to-company identification services (Leadfeeder, Clearbit Reveal): invasive.
 
@@ -1640,3 +1640,30 @@ The owner asked for the projects "in their level of statistical technicality, ma
 01 Commercial operations and analytics (forecasting, a controlled experiment) · 02 Predicting water-main failure (a risk model) · 03 Natural language processing · 04 Research companion (an LLM agent) · 05 Emissions and profitability (causal estimators) · 06 Obscure (a recommender) · 07 Numit (sourcing and a globe).
 Renumbered with them: the Range grid's numbers and every case study's sheet index, previous and next. The header marker counts from the page, so it needed nothing. The site résumé lists its projects in the same logic (emissions study, Obscure, Numit, Blue Cross, On Paper), and its line for the emissions study now says what sheet 05 says (Python, three estimators, 122 firms) in place of the older R version.
 Experience on the site résumé now matches the Word résumé: the Nicholas School role (to Oct 2024) before the Pinnacle capstone (to May 2024), latest end date first.
+
+### 14.43 What visitors do, and a note form (Dec 10, 2026)
+
+Owner asked for "more detailed analytics… capture responses, feedback and interactions. Most
+importantly to gauge recruitment." Built on the §14.36 counter; still no cookie, no stored IP,
+no third party.
+- `count.js` now also sends, to `POST /e`: seconds the page was on screen and how far down it
+  was read (on leaving); links used, named for the ones that matter (email, linkedin, github,
+  resume-pdf, resume-page, the live apps) and by host for other outside links; the first time
+  each figure is worked; photos opened; a copy (only whether it held an "@"); a print; reaching
+  Contact. Same skips as before (`?nocount`, webdriver, off the live host).
+- A note form at the foot of Contact ("Or leave a note here": a note, and an optional way to
+  reply), sent to `POST /n`. It starts `hidden` and `count.js` shows it, so with JavaScript off
+  only the email link is offered. Not a `.reveal` element: revealing a hidden element never
+  fires. A hidden trap field and a three-second minimum turn away bots; three notes per visitor
+  per day. Failure says so and offers the email address. Form copy is Claude's wording.
+- The dashboard leads with notes and a "likely recruiting" list: each visit scored on a tag
+  (+3, résumé +4), a hiring site or applicant-tracking system as referrer (+4), LinkedIn (+2),
+  a work network or proxy (+2), the résumé (+2), a contact link or copied email (+2), a note
+  (+3), a print (+2), two or more case studies, two minutes reading, a figure (+1 each);
+  5+ likely, 3–4 possible. Each visit shows its journey: pages with time and depth, and what
+  was done on each. Also a funnel (visit → case study → résumé → Contact → contact used).
+- Footer line on every page: "Visits and clicks are counted without cookies or stored IP
+  addresses." Nothing names recruiting (job search stays private).
+- Rejected: a third-party product (Plausible, PostHog, Hotjar): another company holding
+  visitors' data, and session replay is more than a portfolio needs. A "how did you find me"
+  question in the form: it asks the reader to do the counter's work.

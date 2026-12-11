@@ -408,13 +408,23 @@
         <a href="https://github.com/Sarvesh-Vishnu" rel="noopener">GitHub</a>
         <a href="assets/resume.pdf">Résumé (PDF)</a>
       </p>
+      <form class="note-form" id="note" hidden aria-labelledby="note-title">
+        <h3 id="note-title" class="note-title">Or leave a note here</h3>
+        <label class="note-field note-message"><span>Your note</span>
+          <textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+        <label class="note-field note-reach"><span>How to reply, if you’d like one <em>(optional)</em></span>
+          <input name="reach" type="text" maxlength="160" autocomplete="email"></label>
+        <label class="note-trap" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <div class="note-send"><button type="submit">Send note</button>
+          <p class="note-status" role="status" aria-live="polite"></p></div>
+      </form>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <p class="foot-line">© 2026 Sarvesh Vishnu Muhundu Parthiban</p>
-      <p class="foot-line foot-meta">Built with HTML, CSS, and restraint. The drawings are made in your browser. None of them contains company or patient data. Visits are counted without cookies or stored IP addresses.</p>
+      <p class="foot-line foot-meta">Built with HTML, CSS, and restraint. The drawings are made in your browser. None of them contains company or patient data. Visits and clicks are counted without cookies or stored IP addresses.</p>
     </div>
   </footer>
 

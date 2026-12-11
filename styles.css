@@ -1439,6 +1439,25 @@ html.lenis, html.lenis body { height: auto; }
 .contact-links a:hover { color: var(--accent); }
 .contact-line { grid-column: 1 / -1; margin-top: calc(var(--space-4) - var(--gutter)); max-width: calc(52 * var(--ch)); font-size: var(--text-lg); line-height: 1.5; color: var(--ink-soft); }
 
+/* The note form (§14.43): bottom-border fields like §6, one column, sent to the site's own counter.
+   Hidden until count.js shows it, so with JavaScript off only the email link is offered. */
+.note-form { margin-top: var(--space-16); padding-top: var(--space-8); border-top: 1px solid var(--line); max-width: calc(60 * var(--ch)); display: grid; gap: var(--space-6); }
+.note-form[hidden] { display: none; }
+.note-title { margin: 0; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); }
+.note-field { display: grid; gap: var(--space-2); }
+.note-field span { font-size: var(--text-sm); color: var(--ink-soft); }
+.note-field em { font-style: normal; color: var(--ink-muted); }
+.note-field textarea, .note-field input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: var(--space-2) 0; font: inherit; font-size: var(--text-base); color: var(--ink); resize: vertical; transition: border-color var(--duration-fast) ease; }
+.note-field textarea:focus, .note-field input:focus { outline: none; border-bottom: 2px solid var(--mark); padding-bottom: calc(var(--space-2) - 1px); }
+.note-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.note-send { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6); }
+.note-send button { padding: var(--space-2) var(--space-6); border: 1px solid var(--mark); color: var(--mark); font-size: var(--text-sm); transition: background var(--duration-fast) ease; }
+.note-send button:hover { background: var(--tint); }
+.note-send button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.note-send button:disabled { opacity: 0.6; cursor: default; }
+.note-status { margin: 0; font-size: var(--text-sm); color: var(--ink-soft); }
+.note-status.is-bad { color: var(--accent-deep); }
+
 /* Long reading follows the sheet the reader chose (§14.23): a hairline and room above it set it apart */
 .paper { margin-top: var(--space-16); padding: var(--space-24) 0; }
 .paper .project-body-prose { margin-top: 0; margin-bottom: 0; }
@@ -1553,7 +1572,7 @@ a.rg-item:hover, a.rg-item:focus-visible { color: var(--accent); text-decoration
   html { font-size: 10pt; }
   body { background: #FFFFFF; color: var(--ink); }
   .site-header, .skip, .tile-fig, .range, .nav-sheet, .sheets-note, .section-note,
-  .contact-links, .contact-line, .lab, .sheet-nav, .theme-toggle, .foot-meta, .section-title,
+  .contact-links, .contact-line, .note-form, .lab, .sheet-nav, .theme-toggle, .foot-meta, .section-title,
   .hero-links a:not([data-print]) { display: none !important; }
   .reveal, .js .reveal { opacity: 1 !important; transform: none !important; }
   .ln::after { transform: none !important; }
